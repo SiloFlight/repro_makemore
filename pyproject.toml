@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "micro-grad"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["graphviz","torch"]
+
+[project.optional-dependencies]
+dev = ["jupyter"]
+
+# Picks up every top-level folder that has an __init__.py, so new modules can sit
+# next to micrograd/. Re-run `pip install -e .` after adding one.
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = false
