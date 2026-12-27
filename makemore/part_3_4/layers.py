@@ -84,3 +84,13 @@ class Flatten:
     
     def params(self):
         return []
+    
+class Embedding:
+    def __init__(self, embedding_num,embedding_dim : int) -> None:
+        self.L = Linear(embedding_num,embedding_dim)
+    
+    def __call__(self, x : torch.Tensor):
+        return self.L(x)
+    
+    def params(self):
+        return self.L.params()
