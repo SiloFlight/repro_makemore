@@ -44,8 +44,13 @@ class BatchNorm:
     
     def __call__(self, x : torch.Tensor):
         if self.training == True:
-            xmean = x.mean(dim=0)
-            xvar = x.var(dim=0)
+            if x.ndim == 2:
+                dim = 0
+            elif x.ndim == 3:
+                dim = (0,1)
+                
+            xmean = x.mean(dim=dim)
+            xvar = x.var(dim=dim)
         else:
             xmean = self.running_mean
             xvar = self.running_var
