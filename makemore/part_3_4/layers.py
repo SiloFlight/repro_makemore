@@ -85,7 +85,9 @@ class Flatten:
     
     def __call__(self,x : torch.Tensor):
         B, L, C = x.shape
-        self.out = x.view((B,L//2, 2*C))
+        self.out = x.view((B,L//self.n, self.n*C))
+        if self.out.shape[1] == 1:
+            self.out = torch.squeeze(self.out,dim=1)
         return self.out
     
     def params(self):
