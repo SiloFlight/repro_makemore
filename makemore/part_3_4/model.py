@@ -1,7 +1,7 @@
 import torch
 
 from makemore.data import get_itoa,get_atoi
-from makemore.part_3.layers import Linear,Tanh,BatchNorm
+from makemore.part_3_4.layers import Linear,Tanh,BatchNorm
 
 class CharacterModel:
     def __init__(self, alphabet : list[str],embedding_dim : int, hidden_dimensions : list[int], context_len : int, generator = None) -> None:
