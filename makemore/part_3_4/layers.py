@@ -72,3 +72,15 @@ class Tanh:
     
     def params(self):
         return []
+    
+class Flatten:
+    def __init__(self, n : int) -> None:
+        """n is the number of consecutive elements to concatenate."""
+        self.n = n
+    
+    def __call__(self,x : torch.Tensor):
+        B, L, C = x.shape
+        return x.view((B,L//2, 2*C))
+    
+    def params(self):
+        return []
