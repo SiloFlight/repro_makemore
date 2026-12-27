@@ -85,7 +85,8 @@ class Flatten:
     
     def __call__(self,x : torch.Tensor):
         B, L, C = x.shape
-        return x.view((B,L//2, 2*C))
+        self.out = x.view((B,L//2, 2*C))
+        return self.out
     
     def params(self):
         return []
@@ -95,7 +96,22 @@ class Embedding:
         self.L = Linear(embedding_num,embedding_dim)
     
     def __call__(self, x : torch.Tensor):
-        return self.L(x)
+        self.out = self.L(x)
+        return self.out
     
     def params(self):
         return self.L.params()
+
+class Sequential:
+    def __init__(self, layers):
+        self.layers = layers
+    
+    def __call__(self, x : torch.Tensor) -> Any:
+        for l in self.layers:
+            x = l(x)
+        
+        self.out = x
+        return self.out
+    
+    def params(self):
+        return [p for l in self.layers for p in l.params()]
